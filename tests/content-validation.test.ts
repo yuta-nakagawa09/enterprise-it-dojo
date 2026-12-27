@@ -21,7 +21,7 @@ describe("content validation", () => {
     }
   });
 
-  it("loads the 3 role textbook curriculum docs", () => {
+  it("loads the 3 enriched role textbook curriculum docs", () => {
     const docs = getCurriculumDocs();
     expect(docs).toHaveLength(3);
     expect(docs.map((d) => d.slug)).toEqual([
@@ -33,6 +33,13 @@ describe("content validation", () => {
     for (const doc of docs) {
       expect(doc.title.toLowerCase()).not.toContain("jtc");
       expect(doc.slug.toLowerCase()).not.toContain("jtc");
+      expect(doc.body.toLowerCase()).not.toContain("jtc");
+      expect(doc.body).not.toContain("```");
+      expect(doc.body.length).toBeGreaterThanOrEqual(7000);
+      const chapters = doc.body
+        .split("\n")
+        .filter((line) => line.startsWith("## "));
+      expect(chapters.length).toBeGreaterThanOrEqual(8);
     }
   });
 
