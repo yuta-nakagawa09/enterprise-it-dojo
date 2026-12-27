@@ -225,8 +225,8 @@ export const RubricCriterionSchema = z.object({
 export type RubricCriterion = z.infer<typeof RubricCriterionSchema>;
 
 export const SimulationCaseSchema = z.object({
-  id: z.string().regex(/^case-[a-h]$/),
-  code: z.string().regex(/^Case [A-H]$/),
+  id: z.string().regex(/^case-[a-l]$/),
+  code: z.string().regex(/^Case [A-L]$/),
   role: CaseRoleSchema,
   title: z.string().min(1),
   difficulty: DifficultySchema,
@@ -241,7 +241,7 @@ export const SimulationCaseCollectionSchema = z
   .object({
     title: z.string().min(1),
     rubric: z.array(RubricCriterionSchema).length(4),
-    cases: z.array(SimulationCaseSchema).length(8),
+    cases: z.array(SimulationCaseSchema).length(12),
   })
   .superRefine((data, ctx) => {
     const ids = new Set<string>();

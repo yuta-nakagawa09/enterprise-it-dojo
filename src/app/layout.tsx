@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "エンタープライズIT実戦道場 | IT Talent Dojo",
   description:
-    "実践教本・8つの修羅場ケース演習・250項目アセスメントを統合した学習＆テスト基盤。完全決定論・APIキー不要のSoftware Factory構成。",
+    "実践教本3冊・12の修羅場ケース演習・290項目アセスメントを統合した学習＆テスト基盤。完全決定論・APIキー不要のSoftware Factory構成。",
 };
 
 export default function RootLayout({
@@ -37,10 +37,10 @@ export default function RootLayout({
                 実践教本
               </Link>
               <Link href="/cases" className="hover:text-slate-900">
-                修羅場ケース8選
+                修羅場ケース12選
               </Link>
               <Link href="/study" className="hover:text-slate-900">
-                全問学習250
+                全問学習290
               </Link>
               <Link href="/assessment" className="hover:text-slate-900">
                 実戦アセスメント

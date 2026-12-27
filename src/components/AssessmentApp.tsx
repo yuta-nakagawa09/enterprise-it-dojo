@@ -23,17 +23,14 @@ import {
   scoreAssessment,
   type AssessmentMode,
   type AssessmentResult,
-  type ExamineeProfile,
   type QuizItem,
 } from "@/lib/quiz-engine";
 import type { QuestionBank, Role } from "@/lib/schemas";
 import {
   clearAssessmentHistory,
   loadHistory,
-  loadProfile,
   loadWeakIds,
   saveHistory,
-  saveProfile,
   saveWeakIds,
   type HistoryEntry,
 } from "@/lib/storage";
@@ -57,12 +54,6 @@ type ViewState = "home" | "quiz" | "result";
 export function AssessmentApp({ bank }: { bank: QuestionBank }) {
   const searchParams = useSearchParams();
   const [view, setView] = useState<ViewState>("home");
-  const [profile, setProfile] = useState<ExamineeProfile>({
-    name: "",
-    dept: "",
-    role: "ITストラテジスト",
-    refScore: "",
-  });
   const [feedbackMode, setFeedbackMode] = useState<"instant" | "end">("instant");
   const [domFull, setDomFull] = useState(false);
   const [weakIds, setWeakIds] = useState<string[]>([]);
@@ -80,7 +71,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
     const queryMode = searchParams.get("mode");
     queueMicrotask(() => {
       const currentWeak = loadWeakIds();
-      setProfile(loadProfile());
       setWeakIds(currentWeak);
       setHistory(loadHistory());
       if (queryMode === "weak" && currentWeak.length > 0) {
@@ -96,14 +86,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
     // Run only once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const updateProfile = (patch: Partial<ExamineeProfile>) => {
-    setProfile((prev) => {
-      const next = { ...prev, ...patch };
-      saveProfile(next);
-      return next;
-    });
-  };
 
   const startMode = (mode: AssessmentMode) => {
     const currentWeak = loadWeakIds();
@@ -136,7 +118,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
       return;
     }
 
-    const res = scoreAssessment(items, answers, bank.meta, profile, modeLabel);
+    const res = scoreAssessment(items, answers, bank.meta, undefined, modeLabel);
 
     const nextWeak = new Set(loadWeakIds());
     for (const r of res.reviewItems) {
@@ -149,15 +131,15 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
 
     const entry: HistoryEntry = {
       date: res.date,
-      name: res.name,
-      dept: res.dept,
+      name: "",
+      dept: "",
       modeLabel: res.modeLabel,
       pct: res.pct,
       earned: res.totalEarned,
       max: res.totalMax,
       rank: res.rank,
       ngCount: res.ngCount,
-      refScore: res.refScore,
+      refScore: "",
     };
     const nextHist = [entry, ...loadHistory()].slice(0, 50);
     saveHistory(nextHist);
@@ -181,7 +163,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
     if (!result) return;
     const csv = generateResultCsv(result);
     triggerDownload(
-      `${result.dateOnly.replaceAll("-", "")}_${result.name}_実戦診断結果.csv`,
+      `${result.dateOnly.replaceAll("-", "")}_実戦診断結果.csv`,
       csv,
       "text/csv;charset=utf-8;",
     );
@@ -190,7 +172,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
   const downloadJson = () => {
     if (!result) return;
     triggerDownload(
-      `${result.dateOnly.replaceAll("-", "")}_${result.name}_実戦診断結果.json`,
+      `${result.dateOnly.replaceAll("-", "")}_実戦診断結果.json`,
       JSON.stringify(result, null, 2),
       "application/json;charset=utf-8;",
     );
@@ -465,8 +447,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
                 {result.modeLabel}
               </h1>
               <p className="mt-1 text-xs text-slate-300">
-                {result.date} ｜ {result.name}（{result.dept}）
-                {result.refScore ? ` ｜ 版A参考値：${result.refScore}%` : ""}
+                {result.date} ｜ {result.modeLabel}
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -715,7 +696,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
               実戦アセスメント＆シナリオ診断
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              受験ごとに全250項目プールからランダム出題。結果画面から21列CSV・JSONのダウンロードと0点NG悪習慣アラートが確認できます。
+              受験ごとに全290項目プールからランダム出題。採点完了後の結果画面で、5ドメイン分析・0点NG悪習慣アラート・結果CSV/JSONダウンロードが利用できます。
             </p>
           </div>
           <button
@@ -728,42 +709,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
           </button>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <input
-            type="text"
-            value={profile.name}
-            onChange={(e) => updateProfile({ name: e.target.value })}
-            placeholder="氏名（任意・CSV出力用）"
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900"
-          />
-          <input
-            type="text"
-            value={profile.dept}
-            onChange={(e) => updateProfile({ dept: e.target.value })}
-            placeholder="所属部署（任意）"
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900"
-          />
-          <select
-            value={profile.role}
-            onChange={(e) => updateProfile({ role: e.target.value })}
-            className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900"
-          >
-            {ROLES.map((r) => (
-              <option key={r} value={r}>
-                対象ロール：{r}
-              </option>
-            ))}
-          </select>
-          <input
-            type="text"
-            value={profile.refScore}
-            onChange={(e) => updateProfile({ refScore: e.target.value })}
-            placeholder="版A参考スコア%（比較時任意）"
-            className="rounded-xl border border-slate-300 px-3 py-2 text-xs text-slate-900"
-          />
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-700">
+        <div className="mt-5 flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-700">
           <span className="font-bold text-slate-900">解説表示タイミング：</span>
           <label className="inline-flex cursor-pointer items-center gap-1.5">
             <input
@@ -868,7 +814,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
               checked={domFull}
               onChange={(e) => setDomFull(e.target.checked)}
             />
-            全44問フルモード（OFF時は10問ランダム）
+            全52問フルモード（OFF時は10問ランダム）
           </label>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -886,7 +832,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
                 {d.label}
               </p>
               <p className="mt-1 text-[11px] font-semibold text-emerald-700">
-                {domFull ? "全44問フル" : "10問集中"} →
+                {domFull ? "全52問フル" : "10問集中"} →
               </p>
             </button>
           ))}
@@ -928,7 +874,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
                   <thead className="bg-slate-900 text-white">
                     <tr>
                       <th className="px-3 py-2">日時</th>
-                      <th className="px-3 py-2">氏名</th>
                       <th className="px-3 py-2">モード</th>
                       <th className="px-3 py-2">スコア</th>
                       <th className="px-3 py-2">獲得/満点</th>
@@ -940,7 +885,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
                     {history.map((h, i) => (
                       <tr key={i} className={i % 2 === 1 ? "bg-slate-50" : ""}>
                         <td className="px-3 py-2 whitespace-nowrap">{h.date}</td>
-                        <td className="px-3 py-2">{h.name}</td>
                         <td className="px-3 py-2">{h.modeLabel}</td>
                         <td className="px-3 py-2 font-bold">
                           {h.pct !== null ? `${h.pct}%` : "-"}

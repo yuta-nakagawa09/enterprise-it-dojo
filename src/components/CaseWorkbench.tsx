@@ -107,10 +107,10 @@ export function CaseWorkbench({ data }: { data: SimulationCaseCollection }) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
               <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
-              オリジナル実戦シミュレーション（全8ケース）
+              オリジナル実戦シミュレーション（全12ケース）
             </span>
             <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              現場シミュレーション演習：8つの修羅場ケース
+              現場シミュレーション演習：12の修羅場ケース
             </h1>
             <p className="mt-1 text-sm text-slate-600">
               回答メモを書き、模範判断の骨子を開いて4観点×5点＝20点満点で自己採点できます（自動保存）。

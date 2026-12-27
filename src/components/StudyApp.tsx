@@ -502,13 +502,13 @@ export function StudyApp({ bank }: { bank: QuestionBank }) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
               <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-              全問学習スタジオ（250項目対応）
+              全問学習スタジオ（290項目対応）
             </span>
             <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              全250問 体系学習＆深掘り解説
+              全290問 体系学習＆深掘り解説
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              SJT160問＋定量読解60問＋適性30問を5軸フィルタとキーワードで絞り込み。回答ごとに全4選択肢比較・計算式・会議の一言を即表示します。
+              SJT190問＋定量読解70問＋適性30問を5軸フィルタとキーワードで絞り込み。回答ごとに全4選択肢比較・計算式・会議の一言を即表示します。
             </p>
           </div>
           <button
@@ -578,10 +578,10 @@ export function StudyApp({ bank }: { bank: QuestionBank }) {
               onChange={(e) => setScope(e.target.value as StudyScope)}
               className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900"
             >
-              <option value="all_220">全220問（SJT＋定量）</option>
-              <option value="all_250">全250問（適性30含む）</option>
-              <option value="sjt_160">SJTシナリオのみ（160問）</option>
-              <option value="quant_60">定量・データ読解のみ（60問）</option>
+              <option value="all_220">全260問（SJT＋定量）</option>
+              <option value="all_250">全290問（適性30含む）</option>
+              <option value="sjt_160">SJTシナリオのみ（190問）</option>
+              <option value="quant_60">定量・データ読解のみ（70問）</option>
             </select>
           </div>
 

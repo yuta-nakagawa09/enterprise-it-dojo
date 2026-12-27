@@ -161,7 +161,7 @@ export function getAssessmentModeLabel(
   if (mode.startsWith("dom_")) {
     const domain = bank.meta.domains.find((d) => d.id === mode);
     const label = domain?.label ?? mode;
-    return `${label}（${domFull ? "全44問フル" : "10問集中"}）`;
+    return `${label}（${domFull ? "全52問フル" : "10問集中"}）`;
   }
   return MODE_LABELS[mode];
 }
@@ -389,8 +389,8 @@ export function scoreAssessment(
   items: readonly QuizItem[],
   answers: Readonly<Record<string, number>>,
   meta: QuestionBankMeta,
-  profile: ExamineeProfile,
-  modeLabel: string,
+  profile: ExamineeProfile = { name: "", dept: "", role: "", refScore: "" },
+  modeLabel = "実戦アセスメント",
   options: { isStudy?: boolean; now?: Date } = {},
 ): AssessmentResult {
   const isStudy = options.isStudy ?? false;

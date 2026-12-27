@@ -76,9 +76,9 @@ function assertHeaders(res, label) {
   assertHeaders(healthRes, "GET /api/health");
   const health = await healthRes.json();
   assert(health.status === "ok", "health.status !== ok");
-  assert(health.counts.totalQuestions === 250, "expected 250 questions");
+  assert(health.counts.totalQuestions === 290, "expected 290 questions");
   assert(health.counts.curriculumDocs === 3, "expected 3 docs");
-  assert(health.counts.simulationCases === 8, "expected 8 cases");
+  assert(health.counts.simulationCases === 12, "expected 12 cases");
 
   const pagePaths = [
     "/",
@@ -122,7 +122,7 @@ function assertHeaders(res, label) {
   const casesRes = await fetch(`${baseUrl}/api/cases`);
   assert(casesRes.status === 200, "GET /api/cases failed");
   const casesBody = await casesRes.json();
-  assert(casesBody.count === 8, `Expected 8 cases, got ${casesBody.count}`);
+  assert(casesBody.count === 12, `Expected 12 cases, got ${casesBody.count}`);
 
   const iconRes = await fetch(`${baseUrl}/icon.svg`);
   assert(iconRes.status === 200, `GET /icon.svg returned ${iconRes.status}`);

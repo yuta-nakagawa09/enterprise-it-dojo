@@ -11,9 +11,9 @@ describe("API routes", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.status).toBe("ok");
-    expect(body.counts.totalQuestions).toBe(250);
+    expect(body.counts.totalQuestions).toBe(290);
     expect(body.counts.curriculumDocs).toBe(3);
-    expect(body.counts.simulationCases).toBe(8);
+    expect(body.counts.simulationCases).toBe(12);
   });
 
   it("GET /api/questions validates params and filters by domain", async () => {
@@ -22,7 +22,7 @@ describe("API routes", () => {
     );
     expect(okRes.status).toBe(200);
     const okBody = await okRes.json();
-    expect(okBody.count).toBe(44);
+    expect(okBody.count).toBe(52);
 
     const badDomain = await getQuestions(
       new NextRequest("http://localhost/api/questions?domain=dom_z"),
@@ -49,11 +49,11 @@ describe("API routes", () => {
     expect(missingRes.status).toBe(404);
   });
 
-  it("GET /api/cases returns all 8 cases and filters by role", async () => {
+  it("GET /api/cases returns all 12 cases and filters by role", async () => {
     const allRes = await getCases(new NextRequest("http://localhost/api/cases"));
     expect(allRes.status).toBe(200);
     const allBody = await allRes.json();
-    expect(allBody.count).toBe(8);
+    expect(allBody.count).toBe(12);
 
     const roleRes = await getCases(
       new NextRequest(
@@ -63,6 +63,6 @@ describe("API routes", () => {
     );
     expect(roleRes.status).toBe(200);
     const roleBody = await roleRes.json();
-    expect(roleBody.count).toBe(2);
+    expect(roleBody.count).toBe(3);
   });
 });

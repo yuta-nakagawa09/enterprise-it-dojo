@@ -16,8 +16,8 @@ import {
 const NAV_ITEMS = [
   { href: "/", label: "ホーム", icon: Home },
   { href: "/curriculum", label: "実践教本", icon: BookOpen },
-  { href: "/cases", label: "修羅場ケース8選", icon: BriefcaseBusiness },
-  { href: "/study", label: "全問学習250", icon: GraduationCap },
+  { href: "/cases", label: "修羅場ケース12選", icon: BriefcaseBusiness },
+  { href: "/study", label: "全問学習290", icon: GraduationCap },
   { href: "/assessment", label: "実戦アセスメント", icon: ClipboardCheck },
 ] as const;
 
@@ -41,7 +41,7 @@ export function SiteHeader() {
           <span className="flex flex-col leading-tight">
             <span>エンタープライズIT実戦道場</span>
             <span className="text-[10px] font-medium text-emerald-400">
-              IT Talent Dojo · 250 Items
+              IT Talent Dojo · 290 Items
             </span>
           </span>
         </Link>

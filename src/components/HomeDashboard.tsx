@@ -74,15 +74,15 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
     {
       href: "/cases",
       title: "修羅場ケース演習",
-      badge: "全8ケース × 20点",
-      desc: "AI予算再設計・Excel400本解体・炎上案件・100日PMI・TSA設計を回答メモと採点ルーブリックで実践。",
+      badge: "全12ケース × 20点",
+      desc: "AI予算再設計・Excel解体・炎上・100日PMI・TSA・連邦型ガバナンス・KPI辞書・切替/CSIRT・データ主権を実践。",
       icon: BriefcaseBusiness,
       accent: "bg-amber-50 text-amber-700 border-amber-200",
     },
     {
       href: "/study",
       title: "全問学習スタジオ",
-      badge: "250項目（詳細解説220）",
+      badge: "290項目（詳細解説260）",
       desc: "ドメイン・難易度・状態・キーワードで自在に絞り込み。進捗と★ブックマークは自動保存。",
       icon: GraduationCap,
       accent: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -104,13 +104,13 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
           <div className="max-w-2xl space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
               <Target className="h-3.5 w-3.5" aria-hidden="true" />
-              完全決定論・APIキー不要 · 5ドメイン × 3ロール × 250項目
+              完全決定論・APIキー不要 · 5ドメイン × 3ロール × 290項目
             </span>
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
               エンタープライズIT実戦道場
             </h1>
             <p className="text-sm leading-7 text-slate-300 sm:text-base">
-              「知っている」から「修羅場で判断できる」へ。実践教本・8つのオリジナルケース演習・重み付けSJT160問＋定量読解60問＋適性30問を1つの学習＆テスト基盤に統合しました。
+              「知っている」から「修羅場で判断できる」へ。全12章の実践教本3冊・12のオリジナルケース演習・重み付けSJT190問＋定量読解70問＋適性30問を1つの学習＆テスト基盤に統合しました。
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
@@ -124,7 +124,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
                 href="/study"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
               >
-                全250問を学習する
+                全290問を学習する
               </Link>
             </div>
           </div>
@@ -132,24 +132,24 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
           <div className="grid grid-cols-2 gap-3 sm:w-[330px] shrink-0">
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <p className="text-[11px] font-medium text-slate-400">問題バンク</p>
-              <p className="mt-1 text-2xl font-extrabold text-white">250問</p>
+              <p className="mt-1 text-2xl font-extrabold text-white">290問</p>
               <p className="mt-0.5 text-[11px] text-emerald-400">
-                SJT160 / 定量60 / 適性30
+                SJT190 / 定量70 / 適性30
               </p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <p className="text-[11px] font-medium text-slate-400">深掘り解説</p>
-              <p className="mt-1 text-2xl font-extrabold text-white">220/220</p>
+              <p className="mt-1 text-2xl font-extrabold text-white">260/260</p>
               <p className="mt-0.5 text-[11px] text-emerald-400">100% 網羅</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <p className="text-[11px] font-medium text-slate-400">実践教本</p>
               <p className="mt-1 text-2xl font-extrabold text-white">3冊</p>
-              <p className="mt-0.5 text-[11px] text-sky-400">ST / BA / ITC</p>
+              <p className="mt-0.5 text-[11px] text-sky-400">各12章 · 計36章</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <p className="text-[11px] font-medium text-slate-400">修羅場ケース</p>
-              <p className="mt-1 text-2xl font-extrabold text-white">8本</p>
+              <p className="mt-1 text-2xl font-extrabold text-white">12本</p>
               <p className="mt-0.5 text-[11px] text-amber-400">4観点ルーブリック</p>
             </div>
           </div>
@@ -213,7 +213,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs font-semibold text-slate-500">全220問 習得率</p>
+            <p className="text-xs font-semibold text-slate-500">全260問 習得率</p>
             <p className="mt-1 text-2xl font-extrabold text-emerald-700">
               {snapshot ? `${snapshot.masteryPct}%` : "0%"}
             </p>
@@ -249,7 +249,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
               {snapshot ? `${snapshot.bookmarked}問` : "0問"}
             </p>
             <p className="mt-0.5 text-xs text-slate-600">
-              {snapshot ? `採点済ケース: ${snapshot.casesScored} / 8本` : "採点済ケース: 0 / 8本"}
+              {snapshot ? `採点済ケース: ${snapshot.casesScored} / 12本` : "採点済ケース: 0 / 12本"}
             </p>
           </div>
 
@@ -274,7 +274,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <h2 className="text-base font-extrabold text-slate-900">
-            5ドメイン設計（各ドメイン SJT32問＋定量12問）
+            5ドメイン設計（各ドメイン SJT38問＋定量14問）
           </h2>
           <p className="mt-1 text-xs text-slate-500">
             クリックすると該当ドメインの学習スタジオへ直接ジャンプします。
@@ -300,7 +300,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
                   </p>
                 </div>
                 <span className="ml-3 shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                  44問
+                  52問
                 </span>
               </Link>
             ))}

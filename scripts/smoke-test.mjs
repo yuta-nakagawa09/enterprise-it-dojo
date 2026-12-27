@@ -66,9 +66,9 @@ async function main() {
     assertSecurityHeaders(healthRes, "GET /api/health");
     const health = await healthRes.json();
     assert(health.status === "ok", "health.status should be ok");
-    assert(health.counts.totalQuestions === 250, `expected 250 questions, got ${health.counts.totalQuestions}`);
+    assert(health.counts.totalQuestions === 290, `expected 290 questions, got ${health.counts.totalQuestions}`);
     assert(health.counts.curriculumDocs === 3, `expected 3 docs, got ${health.counts.curriculumDocs}`);
-    assert(health.counts.simulationCases === 8, `expected 8 cases, got ${health.counts.simulationCases}`);
+    assert(health.counts.simulationCases === 12, `expected 12 cases, got ${health.counts.simulationCases}`);
 
     const pages = [
       "/",
@@ -91,7 +91,7 @@ async function main() {
     const qDomRes = await fetch(`${baseUrl}/api/questions?domain=dom_a`);
     assert(qDomRes.status === 200, `GET /api/questions?domain=dom_a returned ${qDomRes.status}`);
     const qDomBody = await qDomRes.json();
-    assert(qDomBody.count === 44, `expected 44 dom_a questions, got ${qDomBody.count}`);
+    assert(qDomBody.count === 52, `expected 52 dom_a questions, got ${qDomBody.count}`);
 
     const qLongRes = await fetch(`${baseUrl}/api/questions?q=${"a".repeat(201)}`);
     assert(qLongRes.status === 400, `expected 400 for 201-char q, got ${qLongRes.status}`);
@@ -105,7 +105,7 @@ async function main() {
     const casesRes = await fetch(`${baseUrl}/api/cases`);
     assert(casesRes.status === 200, `GET /api/cases returned ${casesRes.status}`);
     const casesBody = await casesRes.json();
-    assert(casesBody.count === 8, `expected 8 cases, got ${casesBody.count}`);
+    assert(casesBody.count === 12, `expected 12 cases, got ${casesBody.count}`);
 
     const iconRes = await fetch(`${baseUrl}/icon.svg`);
     assert(iconRes.status === 200, `icon.svg returned ${iconRes.status}`);

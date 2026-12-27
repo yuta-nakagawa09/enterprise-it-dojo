@@ -7,12 +7,12 @@ import {
 } from "@/lib/content-loader";
 
 describe("content validation", () => {
-  it("loads exactly 250 validated items with 100% deep_guide coverage on graded items", () => {
+  it("loads exactly 290 validated items with 100% deep_guide coverage on graded items", () => {
     const bank = getQuestionBank();
-    expect(bank.sjt).toHaveLength(160);
-    expect(bank.quant).toHaveLength(60);
+    expect(bank.sjt).toHaveLength(190);
+    expect(bank.quant).toHaveLength(70);
     expect(bank.aptitude).toHaveLength(30);
-    expect(bank.meta.deep_guide_coverage).toBe("220/220");
+    expect(bank.meta.deep_guide_coverage).toBe("260/260");
     expect(bank.meta.domains).toHaveLength(5);
     expect(bank.meta.ranks).toHaveLength(4);
     expect(bank.meta.title.toLowerCase()).not.toContain("jtc");
@@ -43,9 +43,9 @@ describe("content validation", () => {
     }
   });
 
-  it("loads all 8 simulation cases with 4-criteria rubric", () => {
+  it("loads all 12 simulation cases with 4-criteria rubric", () => {
     const data = getSimulationCases();
-    expect(data.cases).toHaveLength(8);
+    expect(data.cases).toHaveLength(12);
     expect(data.rubric).toHaveLength(4);
     expect(data.cases.map((c) => c.code)).toEqual([
       "Case A",
@@ -56,6 +56,10 @@ describe("content validation", () => {
       "Case F",
       "Case G",
       "Case H",
+      "Case I",
+      "Case J",
+      "Case K",
+      "Case L",
     ]);
   });
 });

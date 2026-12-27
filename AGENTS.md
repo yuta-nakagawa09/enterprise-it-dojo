@@ -41,7 +41,7 @@ Issue (feature_factory / content_update)
 
 | コマンド | 役割 |
 | --- | --- |
-| `npm run validate:content` | 問題バンク(250)・教本(3)・ケース(8)の Zod 検証 & メタデータ検査 |
+| `npm run validate:content` | 問題バンク(290)・教本(3)・ケース(12)の Zod 検証 & メタデータ検査 |
 | `npm run security:check` | 静的セキュリティ監査（危険シンク・秘密情報・必須ヘッダー・ワークフローSHA固定） |
 | `npm run security:audit` | 依存パッケージ脆弱性チェック（`npm audit --audit-level=high`） |
 | `npm run typecheck` | strict TypeScript 型チェック |

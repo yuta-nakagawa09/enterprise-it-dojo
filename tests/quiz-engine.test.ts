@@ -30,7 +30,7 @@ describe("quiz engine", () => {
     expect(buildAssessmentSession(bank, "dom_a", { rng })).toHaveLength(10);
     expect(
       buildAssessmentSession(bank, "dom_a", { domFull: true, rng }),
-    ).toHaveLength(44);
+    ).toHaveLength(52);
     expect(buildAssessmentSession(bank, "weak", { weakIds: [] })).toHaveLength(
       0,
     );
@@ -61,7 +61,7 @@ describe("quiz engine", () => {
       sample,
       answers,
       bank.meta,
-      { name: "山田 太郎", dept: "経営企画", role: "ITストラテジスト", refScore: "72" },
+      undefined,
       "テスト",
       { now: new Date("2026-12-27T09:00:00Z") },
     );
@@ -101,11 +101,11 @@ describe("quiz engine", () => {
     };
 
     const summary = computeStudySummary(bank, records);
-    expect(summary.totalGraded).toBe(220);
+    expect(summary.totalGraded).toBe(260);
     expect(summary.mastered).toBe(1);
     expect(summary.ng).toBe(1);
     expect(summary.bookmarked).toBe(1);
-    expect(summary.unseen).toBe(218);
+    expect(summary.unseen).toBe(258);
 
     const ngOnly = filterStudyQuestions(
       bank,
