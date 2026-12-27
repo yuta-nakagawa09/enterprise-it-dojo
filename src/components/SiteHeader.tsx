@@ -15,7 +15,7 @@ import {
 
 const NAV_ITEMS = [
   { href: "/", label: "ホーム", icon: Home },
-  { href: "/curriculum", label: "実践教本・図表", icon: BookOpen },
+  { href: "/curriculum", label: "実践教本", icon: BookOpen },
   { href: "/cases", label: "修羅場ケース8選", icon: BriefcaseBusiness },
   { href: "/study", label: "全問学習250", icon: GraduationCap },
   { href: "/assessment", label: "実戦アセスメント", icon: ClipboardCheck },

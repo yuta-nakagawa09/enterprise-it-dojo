@@ -12,7 +12,7 @@ describe("API routes", () => {
     const body = await res.json();
     expect(body.status).toBe("ok");
     expect(body.counts.totalQuestions).toBe(250);
-    expect(body.counts.curriculumDocs).toBe(6);
+    expect(body.counts.curriculumDocs).toBe(3);
     expect(body.counts.simulationCases).toBe(8);
   });
 
@@ -41,7 +41,7 @@ describe("API routes", () => {
     );
     expect(idxRes.status).toBe(200);
     const idxBody = await idxRes.json();
-    expect(idxBody.count).toBe(6);
+    expect(idxBody.count).toBe(3);
 
     const missingRes = await getCurriculum(
       new NextRequest("http://localhost/api/curriculum?slug=does-not-exist"),

@@ -26,9 +26,6 @@ describe("quiz engine", () => {
     const rng = seededRng(1);
     expect(buildAssessmentSession(bank, "combo", { rng })).toHaveLength(35);
     expect(buildAssessmentSession(bank, "full", { rng })).toHaveLength(60);
-    expect(buildAssessmentSession(bank, "hard", { rng })).toHaveLength(30);
-    expect(buildAssessmentSession(bank, "quant", { rng })).toHaveLength(10);
-    expect(buildAssessmentSession(bank, "quant_all", { rng })).toHaveLength(60);
     expect(buildAssessmentSession(bank, "apt", { rng })).toHaveLength(30);
     expect(buildAssessmentSession(bank, "dom_a", { rng })).toHaveLength(10);
     expect(

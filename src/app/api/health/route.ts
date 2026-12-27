@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import {
-  DIAGRAMS,
   getCurriculumDocs,
   getQuestionBank,
   getSimulationCases,
@@ -23,7 +22,6 @@ export async function GET() {
         bank.sjt.length + bank.quant.length + bank.aptitude.length,
       curriculumDocs: docs.length,
       simulationCases: casesData.cases.length,
-      diagrams: DIAGRAMS.length,
     },
     domainsCount: bank.meta.domains.length,
   });

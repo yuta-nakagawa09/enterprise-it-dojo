@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  DIAGRAMS,
   getCurriculumDocBySlug,
   getCurriculumDocs,
   getQuestionBank,
@@ -22,14 +21,15 @@ describe("content validation", () => {
     }
   });
 
-  it("loads all 6 curriculum docs and references both high-res diagrams", () => {
+  it("loads the 3 role textbook curriculum docs", () => {
     const docs = getCurriculumDocs();
-    expect(docs).toHaveLength(6);
-    const design = getCurriculumDocBySlug("zero-base-design");
-    expect(design).not.toBeNull();
-    expect(design?.body).toContain("/diagrams/domain-role-matrix.png");
-    expect(design?.body).toContain("/diagrams/transformation-loop.png");
-    expect(DIAGRAMS).toHaveLength(2);
+    expect(docs).toHaveLength(3);
+    expect(docs.map((d) => d.slug)).toEqual([
+      "it-strategist",
+      "business-analyst",
+      "it-consultant",
+    ]);
+    expect(getCurriculumDocBySlug("zero-base-design")).toBeNull();
     for (const doc of docs) {
       expect(doc.title.toLowerCase()).not.toContain("jtc");
       expect(doc.slug.toLowerCase()).not.toContain("jtc");

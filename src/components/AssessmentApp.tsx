@@ -709,7 +709,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-800">
               <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              実戦アセスメント（7モード対応）
+              実戦アセスメント（4モード＋ドメイン別）
             </span>
             <h1 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
               実戦アセスメント＆シナリオ診断
@@ -786,13 +786,13 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-4 md:grid-cols-3">
         {[
           {
             mode: "combo" as const,
             title: "総合実戦アセスメント（標準）",
             meta: "35問 · 約25分",
-            desc: "SJT15＋定量5＋適性15をバランスよく出題。初回診断・比較検証に最適。",
+            desc: "SJT15＋定量5＋適性15をバランスよく出題。初回診断に最適。",
             tone: "border-emerald-300 bg-emerald-50/40",
           },
           {
@@ -803,73 +803,35 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
             tone: "border-slate-300 bg-white",
           },
           {
-            mode: "hard" as const,
-            title: "高難度 Lead / Principal 挑戦",
-            meta: "30問 · 約35分",
-            desc: "Lead/Principal水準限定のSJT22＋定量8。昇格候補のストレステスト。",
-            tone: "border-slate-900 bg-slate-950 text-white",
-          },
-          {
-            mode: "quant" as const,
-            title: "定量・データ読解（10問ランダム）",
-            meta: "10問 · 約15分",
-            desc: "ROIC・回収期間・TCO・EVM・API試算など数値判断力を短時間強化。",
-            tone: "border-amber-200 bg-amber-50/40",
-          },
-          {
-            mode: "quant_all" as const,
-            title: "定量・データ読解（全60問フル）",
-            meta: "60問 · 約75分",
-            desc: "定量プール全60問を一気に走破。計算ミスの癖を徹底解消。",
-            tone: "border-amber-200 bg-white",
-          },
-          {
             mode: "apt" as const,
             title: "3ロール行動適性診断",
             meta: "30問 · 約5分",
             desc: "ST・BA・ITC各10問（各50点満点）で自然な行動志向を測定。",
             tone: "border-sky-200 bg-sky-50/40",
           },
-        ].map((card) => {
-          const isDark = card.mode === "hard";
-          return (
-            <button
-              key={card.mode}
-              type="button"
-              onClick={() => startMode(card.mode)}
-              className={`rounded-2xl border p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${card.tone}`}
-            >
-              <span
-                className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                  isDark
-                    ? "bg-emerald-500 text-slate-950"
-                    : "bg-slate-900 text-white"
-                }`}
-              >
-                {card.meta}
-              </span>
-              <h2
-                className={`mt-3 text-base font-extrabold ${
-                  isDark ? "text-white" : "text-slate-900"
-                }`}
-              >
-                {card.title}
-              </h2>
-              <p
-                className={`mt-1.5 text-xs leading-6 ${
-                  isDark ? "text-slate-300" : "text-slate-600"
-                }`}
-              >
-                {card.desc}
-              </p>
-            </button>
-          );
-        })}
+        ].map((card) => (
+          <button
+            key={card.mode}
+            type="button"
+            onClick={() => startMode(card.mode)}
+            className={`rounded-2xl border p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md ${card.tone}`}
+          >
+            <span className="inline-block rounded-full bg-slate-900 px-2.5 py-0.5 text-[11px] font-bold text-white">
+              {card.meta}
+            </span>
+            <h2 className="mt-3 text-base font-extrabold text-slate-900">
+              {card.title}
+            </h2>
+            <p className="mt-1.5 text-xs leading-6 text-slate-600">
+              {card.desc}
+            </p>
+          </button>
+        ))}
 
         <button
           type="button"
           onClick={() => startMode("weak")}
-          className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md md:col-span-2 lg:col-span-3"
+          className="rounded-2xl border border-rose-200 bg-rose-50/60 p-5 text-left shadow-xs transition hover:-translate-y-0.5 hover:shadow-md md:col-span-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

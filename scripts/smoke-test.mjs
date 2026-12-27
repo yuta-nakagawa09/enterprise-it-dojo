@@ -67,14 +67,15 @@ async function main() {
     const health = await healthRes.json();
     assert(health.status === "ok", "health.status should be ok");
     assert(health.counts.totalQuestions === 250, `expected 250 questions, got ${health.counts.totalQuestions}`);
-    assert(health.counts.curriculumDocs === 6, `expected 6 docs, got ${health.counts.curriculumDocs}`);
+    assert(health.counts.curriculumDocs === 3, `expected 3 docs, got ${health.counts.curriculumDocs}`);
     assert(health.counts.simulationCases === 8, `expected 8 cases, got ${health.counts.simulationCases}`);
 
     const pages = [
       "/",
       "/curriculum",
       "/curriculum/it-strategist",
-      "/curriculum/zero-base-design",
+      "/curriculum/business-analyst",
+      "/curriculum/it-consultant",
       "/cases",
       "/study",
       "/assessment",
@@ -106,9 +107,6 @@ async function main() {
     const casesBody = await casesRes.json();
     assert(casesBody.count === 8, `expected 8 cases, got ${casesBody.count}`);
 
-    const diagramRes = await fetch(`${baseUrl}/diagrams/domain-role-matrix.png`);
-    assert(diagramRes.status === 200, `diagram returned ${diagramRes.status}`);
-
     const iconRes = await fetch(`${baseUrl}/icon.svg`);
     assert(iconRes.status === 200, `icon.svg returned ${iconRes.status}`);
 
@@ -127,7 +125,6 @@ async function main() {
           },
           domAQuestions: qDomBody.count,
           casesCount: casesBody.count,
-          diagramStatus: diagramRes.status,
           iconStatus: iconRes.status,
         },
         null,

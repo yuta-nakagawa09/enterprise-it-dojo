@@ -34,7 +34,7 @@ export default function RootLayout({
             </div>
             <nav className="flex flex-wrap gap-4">
               <Link href="/curriculum" className="hover:text-slate-900">
-                実践教本・図表
+                実践教本
               </Link>
               <Link href="/cases" className="hover:text-slate-900">
                 修羅場ケース8選

@@ -65,9 +65,9 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
   const cards = [
     {
       href: "/curriculum",
-      title: "実践教本・図表",
-      badge: "全6教材 + 図表2枚",
-      desc: "ゼロベース設計書・比較ガイド・ST/BA/ITC実践教本・運用ガイドをWeb最適化表示。",
+      title: "実践教本",
+      badge: "ST / BA / ITC 全3冊",
+      desc: "ITストラテジスト・ビジネスアナリスト・社内ITコンサルタントの実践教本をWeb最適化表示。",
       icon: BookOpen,
       accent: "bg-sky-50 text-sky-700 border-sky-200",
     },
@@ -90,8 +90,8 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
     {
       href: "/assessment",
       title: "実戦アセスメント",
-      badge: "7モード / レーダー分析",
-      desc: "総合診断・240点フル模試・高難度挑戦・定量ドリル・適性診断・弱点克服＋CSV/JSON出力。",
+      badge: "4モード＋ドメイン別",
+      desc: "総合診断・240点フル模試・適性診断・弱点克服・ドメイン別集中演習＋CSV/JSON出力。",
       icon: ClipboardCheck,
       accent: "bg-slate-100 text-slate-800 border-slate-300",
     },
@@ -143,9 +143,9 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
               <p className="mt-0.5 text-[11px] text-emerald-400">100% 網羅</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
-              <p className="text-[11px] font-medium text-slate-400">実践教本・ガイド</p>
-              <p className="mt-1 text-2xl font-extrabold text-white">6冊</p>
-              <p className="mt-0.5 text-[11px] text-sky-400">高解像度図表2枚</p>
+              <p className="text-[11px] font-medium text-slate-400">実践教本</p>
+              <p className="mt-1 text-2xl font-extrabold text-white">3冊</p>
+              <p className="mt-0.5 text-[11px] text-sky-400">ST / BA / ITC</p>
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <p className="text-[11px] font-medium text-slate-400">修羅場ケース</p>

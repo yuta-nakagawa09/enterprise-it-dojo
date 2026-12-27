@@ -19,9 +19,6 @@ export type QuizItem = SjtQuestion | QuantQuestion | AptitudeQuizItem;
 export type AssessmentMode =
   | "combo"
   | "full"
-  | "hard"
-  | "quant"
-  | "quant_all"
   | "apt"
   | "weak"
   | DomainId;
@@ -124,15 +121,12 @@ const ADVICE_MAP: Record<DomainId, string> = {
   dom_d:
     "「ITC実践教本」第3〜5章（見積解体・多段階契約・炎上48時間初動）と Case C / Case G を演習してください。",
   dom_e:
-    "「シミュレーション演習」Case D（100日PMI）と運用ガイドで組織力学・RACI・定着を強化してください。",
+    "「シミュレーション演習」Case D（100日PMI）と「ITC実践教本」で組織力学・RACI・定着を強化してください。",
 };
 
 export const MODE_LABELS: Record<AssessmentMode, string> = {
   combo: "総合実戦アセスメント（35問）",
   full: "フル実戦模試（60問・240点）",
-  hard: "高難度 Lead/Principal 挑戦（30問）",
-  quant: "定量・データ読解（10問ランダム）",
-  quant_all: "定量・データ読解（全60問フル）",
   apt: "3ロール行動適性診断（30問）",
   weak: "弱点克服モード",
   dom_a: "Domain A 集中演習",
@@ -227,30 +221,6 @@ export function buildAssessmentSession(
       );
     }
     return [...shuffleItems(sjts, rng), ...shuffleItems(quants, rng)];
-  }
-
-  if (mode === "hard") {
-    const hardSjt = shuffleItems(
-      bank.sjt.filter(
-        (q) => q.difficulty === "Lead" || q.difficulty === "Principal",
-      ),
-      rng,
-    ).slice(0, 22);
-    const hardQuant = shuffleItems(
-      bank.quant.filter(
-        (q) => q.difficulty === "Lead" || q.difficulty === "Principal",
-      ),
-      rng,
-    ).slice(0, 8);
-    return shuffleItems([...hardSjt, ...hardQuant], rng);
-  }
-
-  if (mode === "quant") {
-    return shuffleItems(bank.quant, rng).slice(0, 10);
-  }
-
-  if (mode === "quant_all") {
-    return shuffleItems(bank.quant, rng);
   }
 
   if (mode === "apt") {

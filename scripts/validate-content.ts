@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import rawQuestionBank from "../src/data/question-bank.json";
 import rawCurriculumDocs from "../src/data/curriculum-docs.json";
 import rawSimulationCases from "../src/data/simulation-cases.json";
@@ -32,16 +30,6 @@ if (!casesResult.success) {
   );
 }
 
-const requiredDiagrams = [
-  "public/diagrams/domain-role-matrix.png",
-  "public/diagrams/transformation-loop.png",
-];
-for (const relPath of requiredDiagrams) {
-  if (!fs.existsSync(path.join(process.cwd(), relPath))) {
-    errors.push(`Missing diagram asset: ${relPath}`);
-  }
-}
-
 // Public metadata/brand guard: ensure legacy prefix does not leak into public titles/slugs/labels
 const forbidden = /jtc/i;
 if (bankResult.success) {
@@ -55,6 +43,9 @@ if (bankResult.success) {
   }
 }
 if (docsResult.success) {
+  if (docsResult.data.length !== 3) {
+    errors.push(`expected 3 curriculum docs, got ${docsResult.data.length}`);
+  }
   for (const doc of docsResult.data) {
     if (forbidden.test(doc.slug) || forbidden.test(doc.title) || forbidden.test(doc.shortTitle)) {
       errors.push(`curriculum doc ${doc.slug} metadata contains forbidden prefix`);
@@ -90,7 +81,6 @@ console.log(
       },
       curriculumDocs: docsResult.data?.length ?? 0,
       simulationCases: casesResult.data?.cases.length ?? 0,
-      diagramsVerified: requiredDiagrams.length,
     },
     null,
     2,

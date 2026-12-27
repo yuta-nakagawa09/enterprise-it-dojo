@@ -77,13 +77,12 @@ function assertHeaders(res, label) {
   const health = await healthRes.json();
   assert(health.status === "ok", "health.status !== ok");
   assert(health.counts.totalQuestions === 250, "expected 250 questions");
-  assert(health.counts.curriculumDocs === 6, "expected 6 docs");
+  assert(health.counts.curriculumDocs === 3, "expected 3 docs");
   assert(health.counts.simulationCases === 8, "expected 8 cases");
 
   const pagePaths = [
     "/",
     "/curriculum",
-    "/curriculum/zero-base-design",
     "/curriculum/it-strategist",
     "/curriculum/business-analyst",
     "/curriculum/it-consultant",
@@ -112,30 +111,21 @@ function assertHeaders(res, label) {
   const qBadDomRes = await fetch(`${baseUrl}/api/questions?domain=invalid`);
   assert(qBadDomRes.status === 400, `Expected 400 for invalid domain, got ${qBadDomRes.status}`);
 
-  const cRes = await fetch(`${baseUrl}/api/curriculum?slug=zero-base-design`);
-  assert(cRes.status === 200, "GET /api/curriculum?slug=zero-base-design failed");
+  const cRes = await fetch(`${baseUrl}/api/curriculum?slug=it-strategist`);
+  assert(cRes.status === 200, "GET /api/curriculum?slug=it-strategist failed");
   const cBody = await cRes.json();
-  assert(cBody.doc.body.includes("/diagrams/domain-role-matrix.png"), "missing diagram ref");
+  assert(cBody.doc.code === "11", "unexpected doc code");
 
-  const cMissing = await fetch(`${baseUrl}/api/curriculum?slug=nope`);
-  assert(cMissing.status === 404, `Expected 404 for unknown slug, got ${cMissing.status}`);
+  const cRemoved = await fetch(`${baseUrl}/api/curriculum?slug=zero-base-design`);
+  assert(cRemoved.status === 404, `Expected 404 for removed slug, got ${cRemoved.status}`);
 
   const casesRes = await fetch(`${baseUrl}/api/cases`);
   assert(casesRes.status === 200, "GET /api/cases failed");
   const casesBody = await casesRes.json();
   assert(casesBody.count === 8, `Expected 8 cases, got ${casesBody.count}`);
 
-  const assets = [
-    "/diagrams/domain-role-matrix.png",
-    "/diagrams/transformation-loop.png",
-    "/icon.svg",
-  ];
-  const assetStatuses = {};
-  for (const a of assets) {
-    const res = await fetch(`${baseUrl}${a}`);
-    assert(res.status === 200, `GET ${a} returned ${res.status}`);
-    assetStatuses[a] = res.status;
-  }
+  const iconRes = await fetch(`${baseUrl}/icon.svg`);
+  assert(iconRes.status === 200, `GET /icon.svg returned ${iconRes.status}`);
 
   const evidence = {
     verifiedAt: new Date().toISOString(),
@@ -143,12 +133,12 @@ function assertHeaders(res, label) {
     port,
     health,
     pageStatuses,
-    assetStatuses,
+    iconStatus: iconRes.status,
     apiChecks: {
       filteredQuestionsCount: qBody.count,
       longQueryStatus: qLongRes.status,
       invalidDomainStatus: qBadDomRes.status,
-      curriculumUnknownStatus: cMissing.status,
+      curriculumRemovedStatus: cRemoved.status,
       casesCount: casesBody.count,
     },
     securityHeadersVerified: true,

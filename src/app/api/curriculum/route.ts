@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  DIAGRAMS,
   getCurriculumDocBySlug,
   getCurriculumDocs,
 } from "@/lib/content-loader";
@@ -21,7 +20,7 @@ export async function GET(req: NextRequest) {
         { status: 404 },
       );
     }
-    return NextResponse.json({ doc, diagrams: DIAGRAMS });
+    return NextResponse.json({ doc });
   }
 
   const docs = getCurriculumDocs().map((doc) => ({
@@ -39,6 +38,5 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     count: docs.length,
     docs,
-    diagrams: DIAGRAMS,
   });
 }
