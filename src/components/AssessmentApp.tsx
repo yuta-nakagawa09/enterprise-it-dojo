@@ -8,7 +8,6 @@ import {
   ArrowRight,
   CheckCircle2,
   ClipboardCheck,
-  Download,
   History,
   RotateCcw,
   Trash2,
@@ -18,7 +17,6 @@ import { DeepExplanationPanel } from "@/components/DeepExplanationPanel";
 import { RadarChart } from "@/components/RadarChart";
 import {
   buildAssessmentSession,
-  generateResultCsv,
   getAssessmentModeLabel,
   scoreAssessment,
   type AssessmentMode,
@@ -147,35 +145,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
 
     setResult(res);
     setView("result");
-  };
-
-  const triggerDownload = (filename: string, content: string, mime: string) => {
-    const blob = new Blob([content], { type: mime });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const downloadCsv = () => {
-    if (!result) return;
-    const csv = generateResultCsv(result);
-    triggerDownload(
-      `${result.dateOnly.replaceAll("-", "")}_実戦診断結果.csv`,
-      csv,
-      "text/csv;charset=utf-8;",
-    );
-  };
-
-  const downloadJson = () => {
-    if (!result) return;
-    triggerDownload(
-      `${result.dateOnly.replaceAll("-", "")}_実戦診断結果.json`,
-      JSON.stringify(result, null, 2),
-      "application/json;charset=utf-8;",
-    );
   };
 
   if (view === "quiz") {
@@ -453,22 +422,6 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={downloadCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                CSV出力（21列）
-              </button>
-              <button
-                type="button"
-                onClick={downloadJson}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
-              >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                JSON出力
-              </button>
-              <button
-                type="button"
                 onClick={() => setView("home")}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-800"
               >
@@ -696,7 +649,7 @@ export function AssessmentApp({ bank }: { bank: QuestionBank }) {
               実戦アセスメント＆シナリオ診断
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              受験ごとに全290項目プールからランダム出題。採点完了後の結果画面で、5ドメイン分析・0点NG悪習慣アラート・結果CSV/JSONダウンロードが利用できます。
+              受験ごとに全290項目プールからランダム出題。採点完了後の結果画面で、5ドメイン分析と0点NG悪習慣アラートが確認できます。
             </p>
           </div>
           <button

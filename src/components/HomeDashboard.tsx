@@ -91,7 +91,7 @@ export function HomeDashboard({ bank }: { bank: QuestionBank }) {
       href: "/assessment",
       title: "実戦アセスメント",
       badge: "4モード＋ドメイン別",
-      desc: "総合診断・240点フル模試・適性診断・弱点克服・ドメイン別集中演習＋CSV/JSON出力。",
+      desc: "総合診断・240点フル模試・適性診断・弱点克服・ドメイン別集中演習とレーダー分析。",
       icon: ClipboardCheck,
       accent: "bg-slate-100 text-slate-800 border-slate-300",
     },
