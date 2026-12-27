@@ -35,11 +35,11 @@ describe("content validation", () => {
       expect(doc.slug.toLowerCase()).not.toContain("jtc");
       expect(doc.body.toLowerCase()).not.toContain("jtc");
       expect(doc.body).not.toContain("```");
-      expect(doc.body.length).toBeGreaterThanOrEqual(7000);
+      expect(doc.body.length).toBeGreaterThanOrEqual(12000);
       const chapters = doc.body
         .split("\n")
         .filter((line) => line.startsWith("## "));
-      expect(chapters.length).toBeGreaterThanOrEqual(8);
+      expect(chapters.length).toBeGreaterThanOrEqual(12);
     }
   });
 
