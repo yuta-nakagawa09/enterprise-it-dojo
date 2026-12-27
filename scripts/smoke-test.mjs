@@ -25,6 +25,10 @@ function assert(condition, message) {
 
 function assertSecurityHeaders(res, routeLabel) {
   assert(
+    Boolean(res.headers.get("strict-transport-security")),
+    `${routeLabel} missing Strict-Transport-Security`,
+  );
+  assert(
     res.headers.get("x-frame-options") === "DENY",
     `${routeLabel} missing X-Frame-Options: DENY`,
   );
@@ -35,6 +39,14 @@ function assertSecurityHeaders(res, routeLabel) {
   assert(
     Boolean(res.headers.get("referrer-policy")),
     `${routeLabel} missing Referrer-Policy`,
+  );
+  assert(
+    res.headers.get("cross-origin-opener-policy") === "same-origin",
+    `${routeLabel} missing Cross-Origin-Opener-Policy: same-origin`,
+  );
+  assert(
+    res.headers.get("cross-origin-resource-policy") === "same-origin",
+    `${routeLabel} missing Cross-Origin-Resource-Policy: same-origin`,
   );
   assert(
     Boolean(res.headers.get("permissions-policy")),
@@ -64,6 +76,10 @@ async function main() {
   try {
     const healthRes = await waitForHealth();
     assertSecurityHeaders(healthRes, "GET /api/health");
+    assert(
+      healthRes.headers.get("cache-control")?.includes("no-store"),
+      "GET /api/health missing Cache-Control: no-store",
+    );
     const health = await healthRes.json();
     assert(health.status === "ok", "health.status should be ok");
     assert(health.counts.totalQuestions === 290, `expected 290 questions, got ${health.counts.totalQuestions}`);
@@ -104,6 +120,10 @@ async function main() {
 
     const casesRes = await fetch(`${baseUrl}/api/cases`);
     assert(casesRes.status === 200, `GET /api/cases returned ${casesRes.status}`);
+    assert(
+      casesRes.headers.get("cache-control")?.includes("s-maxage=300"),
+      "GET /api/cases missing Cache-Control header",
+    );
     const casesBody = await casesRes.json();
     assert(casesBody.count === 12, `expected 12 cases, got ${casesBody.count}`);
 

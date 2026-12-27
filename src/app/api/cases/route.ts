@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSimulationCases } from "@/lib/content-loader";
+import { enforceApiRateLimit } from "@/lib/rate-limit";
 import { CasesQuerySchema } from "@/lib/schemas";
 
 export async function GET(req: NextRequest) {
+  const limited = enforceApiRateLimit(req, "cases");
+  if (limited) return limited;
+
   const searchParams = req.nextUrl.searchParams;
   const parsed = CasesQuerySchema.safeParse({
     role: searchParams.get("role") ?? undefined,
@@ -18,7 +22,7 @@ export async function GET(req: NextRequest) {
           message: i.message,
         })),
       },
-      { status: 400 },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
 
@@ -30,10 +34,13 @@ export async function GET(req: NextRequest) {
     return true;
   });
 
-  return NextResponse.json({
-    title: data.title,
-    count: cases.length,
-    rubric: data.rubric,
-    cases,
-  });
+  return NextResponse.json(
+    {
+      title: data.title,
+      count: cases.length,
+      rubric: data.rubric,
+      cases,
+    },
+    { headers: { "Cache-Control": "public, max-age=60, s-maxage=300" } },
+  );
 }

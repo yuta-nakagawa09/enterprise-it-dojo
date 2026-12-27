@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   factory-gate:
-    name: validate · security · typecheck · lint · test · build · smoke
+    name: validate · security · typecheck · lint · test · build · smoke · verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,8 +40,11 @@ jobs:
       - name: Run runtime smoke test
         run: npm run smoke
 
+      - name: Run runtime verification skill
+        run: bash .agents/skills/verify-it-dojo/scripts/verify.sh
+
   security-gate:
-    name: audit · static security · workflow pinning
+    name: audit · static security · sbom · workflow pinning
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -57,8 +60,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run npm audit (high+)
+      - name: Run npm audit (moderate+)
         run: npm run security:audit
 
-      - name: Run static security check (incl. workflow SHA pinning)
+      - name: Run static security check (incl. headers, rate limits & workflow pinning)
         run: npm run security:check
+
+      - name: Generate and validate CycloneDX SBOM
+        run: npm run security:sbom
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-cyclonedx
+          path: .verify-evidence/sbom.cdx.json
+          retention-days: 30

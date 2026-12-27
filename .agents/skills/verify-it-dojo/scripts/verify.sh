@@ -63,9 +63,12 @@ function assert(cond, msg) {
 }
 
 function assertHeaders(res, label) {
+  assert(Boolean(res.headers.get("strict-transport-security")), `${label} missing Strict-Transport-Security`);
   assert(res.headers.get("x-frame-options") === "DENY", `${label} missing X-Frame-Options: DENY`);
   assert(res.headers.get("x-content-type-options") === "nosniff", `${label} missing nosniff`);
   assert(Boolean(res.headers.get("referrer-policy")), `${label} missing Referrer-Policy`);
+  assert(res.headers.get("cross-origin-opener-policy") === "same-origin", `${label} missing COOP: same-origin`);
+  assert(res.headers.get("cross-origin-resource-policy") === "same-origin", `${label} missing CORP: same-origin`);
   assert(Boolean(res.headers.get("permissions-policy")), `${label} missing Permissions-Policy`);
   assert(Boolean(res.headers.get("content-security-policy")), `${label} missing Content-Security-Policy`);
 }
@@ -74,6 +77,7 @@ function assertHeaders(res, label) {
   const healthRes = await fetch(`${baseUrl}/api/health`);
   assert(healthRes.status === 200, "GET /api/health failed");
   assertHeaders(healthRes, "GET /api/health");
+  assert(healthRes.headers.get("cache-control")?.includes("no-store"), "GET /api/health missing no-store");
   const health = await healthRes.json();
   assert(health.status === "ok", "health.status !== ok");
   assert(health.counts.totalQuestions === 290, "expected 290 questions");

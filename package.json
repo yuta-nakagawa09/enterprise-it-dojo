@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "validate:content": "tsx scripts/validate-content.ts",
     "security:check": "node scripts/security-check.mjs",
-    "security:audit": "npm audit --audit-level=high",
+    "security:audit": "npm audit --audit-level=moderate",
+    "security:sbom": "node scripts/generate-sbom.mjs",
     "test": "vitest run",
     "smoke": "node scripts/smoke-test.mjs",
     "factory:check": "npm run validate:content && npm run security:check && npm run typecheck && npm run lint && npm run test && npm run build"

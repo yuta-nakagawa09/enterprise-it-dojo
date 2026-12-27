@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getQuestionBank } from "@/lib/content-loader";
+import { enforceApiRateLimit } from "@/lib/rate-limit";
 import { QuestionsQuerySchema } from "@/lib/schemas";
 
 export async function GET(req: NextRequest) {
+  const limited = enforceApiRateLimit(req, "questions");
+  if (limited) return limited;
+
   const searchParams = req.nextUrl.searchParams;
   const parsed = QuestionsQuerySchema.safeParse({
     type: searchParams.get("type") ?? undefined,
@@ -20,7 +24,7 @@ export async function GET(req: NextRequest) {
           message: i.message,
         })),
       },
-      { status: 400 },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
 
@@ -67,11 +71,18 @@ export async function GET(req: NextRequest) {
         })
       : [];
 
-  return NextResponse.json({
-    meta: bank.meta,
-    count: sjt.length + quant.length + aptitude.length,
-    sjt,
-    quant,
-    aptitude,
-  });
+  return NextResponse.json(
+    {
+      meta: bank.meta,
+      count: sjt.length + quant.length + aptitude.length,
+      sjt,
+      quant,
+      aptitude,
+    },
+    {
+      headers: {
+        "Cache-Control": "public, max-age=60, s-maxage=300",
+      },
+    },
+  );
 }

@@ -7,8 +7,9 @@ import { GET as getCases } from "@/app/api/cases/route";
 
 describe("API routes", () => {
   it("GET /api/health returns exact counts", async () => {
-    const res = await getHealth();
+    const res = await getHealth(new NextRequest("http://localhost/api/health"));
     expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toContain("no-store");
     const body = await res.json();
     expect(body.status).toBe("ok");
     expect(body.counts.totalQuestions).toBe(290);

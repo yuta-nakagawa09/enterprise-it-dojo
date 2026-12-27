@@ -526,7 +526,9 @@ export function scoreAssessment(
 }
 
 function csvCell(value: string | number | null | undefined): string {
-  return `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const raw = String(value ?? "");
+  const neutralized = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${neutralized.replaceAll('"', '""')}"`;
 }
 
 export const CSV_HEADERS = [

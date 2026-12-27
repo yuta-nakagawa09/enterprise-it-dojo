@@ -93,7 +93,8 @@ function isTableSeparator(line: string): boolean {
 }
 
 function isSafeImageSrc(src: string): boolean {
-  return src.startsWith("/diagrams/") || src.startsWith("https://");
+  if (src.includes("..")) return false;
+  return /^\/(?:diagrams|images)\/[a-zA-Z0-9._-]+$/.test(src);
 }
 
 function headingSlug(text: string, index: number): string {

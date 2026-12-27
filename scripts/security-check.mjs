@@ -8,6 +8,10 @@ const srcDir = path.join(rootDir, "src");
 const DANGEROUS_SINKS = [
   { name: "dangerouslySetInnerHTML", regex: /\bdangerouslySetInnerHTML\b/ },
   { name: "innerHTML", regex: /\.innerHTML\s*=/ },
+  { name: "outerHTML", regex: /\.outerHTML\s*=/ },
+  { name: "insertAdjacentHTML", regex: /\.insertAdjacentHTML\s*\(/ },
+  { name: "document.write", regex: /\bdocument\.write\s*\(/ },
+  { name: "javascript: URL", regex: /["'`]\s*javascript:/i },
   { name: "eval(", regex: /\beval\s*\(/ },
   { name: "new Function(", regex: /\bnew\s+Function\s*\(/ },
   { name: "child_process", regex: /["'](?:node:)?child_process["']/ },
@@ -15,8 +19,13 @@ const DANGEROUS_SINKS = [
 
 const SECRET_PATTERNS = [
   { name: "OpenRouter API key", regex: /sk-or-[0-9A-Za-z_-]{16,}/ },
+  { name: "OpenAI API key", regex: /\bsk-[0-9A-Za-z]{20,}/ },
+  { name: "Anthropic API key", regex: /sk-ant-[0-9A-Za-z_-]{16,}/ },
   { name: "Google API key", regex: /AIza[0-9A-Za-z_-]{20,}/ },
   { name: "Groq API key", regex: /gsk_[0-9A-Za-z]{20,}/ },
+  { name: "AWS access key", regex: /\bAKIA[0-9A-Z]{16}\b/ },
+  { name: "Slack token", regex: /\bxox[baprs]-[0-9A-Za-z-]{16,}/ },
+  { name: "PEM private key", regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
   { name: "GitHub classic PAT", regex: /ghp_[0-9A-Za-z]{20,}/ },
   { name: "GitHub fine-grained PAT", regex: /github_pat_[0-9A-Za-z_]{20,}/ },
   {
@@ -26,9 +35,12 @@ const SECRET_PATTERNS = [
 ];
 
 const REQUIRED_HEADERS = [
+  "Strict-Transport-Security",
   "X-Frame-Options",
   "X-Content-Type-Options",
   "Referrer-Policy",
+  "Cross-Origin-Opener-Policy",
+  "Cross-Origin-Resource-Policy",
   "Permissions-Policy",
   "Content-Security-Policy",
 ];
@@ -79,6 +91,24 @@ for (const filePath of sourceFiles) {
       }
     }
   });
+}
+
+// Ensure every API route enforces rate limiting
+const apiDir = path.join(srcDir, "app", "api");
+const apiRouteFiles = collectFiles(apiDir).filter((filePath) =>
+  filePath.endsWith(`${path.sep}route.ts`),
+);
+for (const filePath of apiRouteFiles) {
+  const relPath = path.relative(rootDir, filePath);
+  const content = fs.readFileSync(filePath, "utf8");
+  if (!content.includes("enforceApiRateLimit")) {
+    findings.push({
+      type: "missing-rate-limit",
+      rule: "API route must call enforceApiRateLimit",
+      file: relPath,
+      line: 1,
+    });
+  }
 }
 
 const nextConfigPath = path.join(rootDir, "next.config.ts");
@@ -138,7 +168,33 @@ for (const filePath of workflowFiles) {
   const content = fs.readFileSync(filePath, "utf8");
   const lines = content.split(/\r?\n/);
 
+  if (!/^permissions:/m.test(content)) {
+    findings.push({
+      type: "workflow-permissions",
+      rule: "workflow must declare explicit top-level permissions",
+      file: relPath,
+      line: 1,
+    });
+  }
+
   lines.forEach((line, index) => {
+    if (/^\s*permissions:\s*write-all\b/.test(line)) {
+      findings.push({
+        type: "workflow-permissions",
+        rule: "permissions: write-all is forbidden",
+        file: relPath,
+        line: index + 1,
+      });
+    }
+    if (/^\s*contents:\s*write\b/.test(line)) {
+      findings.push({
+        type: "workflow-permissions",
+        rule: "contents: write is forbidden unless strictly required",
+        file: relPath,
+        line: index + 1,
+      });
+    }
+
     const match = /^\s*(?:-\s*)?uses:\s*([^\s#]+)/.exec(line);
     if (!match || !match[1]) return;
     checkedUsesCount += 1;
@@ -166,6 +222,7 @@ console.log(
     {
       status: "ok",
       scannedSourceFiles: sourceFiles.length,
+      checkedApiRoutes: apiRouteFiles.length,
       scannedWorkflowFiles: workflowFiles.length,
       checkedWorkflowActions: checkedUsesCount,
       requiredHeadersChecked: REQUIRED_HEADERS,
