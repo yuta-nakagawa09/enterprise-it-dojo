@@ -1,0 +1,22 @@
+name: Content Update
+description: 問題バンク・実践教本・ケース演習・図表の更新依頼
+labels: ["content"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: 更新対象
+      options:
+        - question-bank.json (SJT / 定量 / 適性)
+        - curriculum-docs.json (実践教本・ガイド)
+        - simulation-cases.json (修羅場ケース)
+        - public/diagrams (図表画像)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 更新内容と検証観点
+      placeholder: 追加・修正する内容、配点・解説・関連教材整合性
+    validations:
+      required: true
